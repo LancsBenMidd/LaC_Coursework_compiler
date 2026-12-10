@@ -12,25 +12,25 @@ public class LexToken {
 	public String token;
 
 	public LexToken()
-		{
+	{
 		
-		}
+	}
 
 	public LexToken(int type, int lineNumber, int characterOffset, String token)
-		{
+	{
 		this.type = type;
 		this.lineNumber = lineNumber;
 		this.characterOffset = characterOffset;
 		this.token = token;
-		}
+	}
 
 	public String toString()
-		{
+	{
 		//you are permitted to modify this function implementation
 		
 		if (type == IDENTIFIER)
 			return "IDENTIFIER [" + token + "]";
 		
 		return "UNKNOWN";
-		}
+	}
 }
