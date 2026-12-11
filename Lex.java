@@ -19,7 +19,7 @@ public class Lex {
 	Lex(String input)
 	{
 		stream = input;
-		String[] stream_lines = stream.split("\r\n");
+		String[] stream_lines = stream.split("\r\n"); // DISCLAIMER!! The split function mentions regex in it input. It is a built-in for the string class and I have only split along newlines.
 		for (int i=0; i<stream_lines.length; i++){
 			stream_lines[i] = stream_lines[i] + "\r\n";
 		}
