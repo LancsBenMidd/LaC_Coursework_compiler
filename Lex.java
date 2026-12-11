@@ -19,9 +19,12 @@ public class Lex {
 	Lex(String input)
 	{
 		stream = input;
-		String[] stream_lines = stream.split("\r");
+		String[] stream_lines = stream.split("\r\n");
+		for (int i=0; i<stream_lines.length; i++){
+			stream_lines[i] = stream_lines[i] + "\r\n";
+		}
 
-		// parserOutput results = this.lexParse(stream_lines);
+		parserOutput results = this.lexParse(stream_lines);
 
 
 	}
@@ -49,26 +52,58 @@ public class Lex {
 		return null;
 	}
 
-	// public parserOutput lexParse(String[] work_stream){
-	// 	final Integer DEFAULT = 0;
-	// 	final Integer String = 1;
-	// 	final Integer NUMERIC = 2;
+	public parserOutput lexParse(String[] work_stream){
+		final Integer DEFAULT = 0;
+		final Integer String = 1;
+		final Integer NUMERIC = 2;
 
-	// 	String currentToken = "";
-	// 	int currentOffset = 1;
-	// 	int currentLine = 1;
-	// 	int i = 0;
-	// 	Stack<Integer> parseMode = new Stack<Integer>();
+		String currentToken = "";
+		int currentOffset = 1;
+		int currentLine = 1;
+		int i = 0; // current line - 1
+		int j = 0; // current offset - 1
+		Stack<Integer> parseMode = new Stack<Integer>();
 
-	// 	parserOutput output = new parserOutput();
-	// 	parseMode.add(DEFAULT);
+		parserOutput output = new parserOutput();
+		parseMode.add(DEFAULT);
 		
-	// 	Boolean running = true;
-	// 	while (i<work_stream.length){
-	// 		currentToken = currentToken + stream.charAt(i);
-	// 	}
+		Boolean running = true;
+		while (i<work_stream.length){ // i+1 is the current line number
+			while (j<work_stream[i].length()){
+				currentToken = currentToken + work_stream[i].charAt(j);
 
-	// }
+				// The first character of a token is very important for determining what kind of token it is
+				if (currentToken.length() == 1){
+					// Syntax Tokens
+					if (WHITESPACE.contains(currentToken)) {
+						currentToken = "";
+					} else if (SYNTAX_SYMBOLS.contains(currentToken)){
+						if (currentToken == "="){
+							if (work_stream[i].charAt(j+1) == '=') {
+								output.tokens.add(new LexToken(LexToken.SYNTAX_TOKEN, i + 1, j + 1, "=="));
+								j++;
+							} else {
+								output.tokens.add(new LexToken(LexToken.SYNTAX_TOKEN, i+1, j+1, "="));
+							}
+						}
+						output.tokens.add(new LexToken(LexToken.SYNTAX_TOKEN, i + 1, j + 1, currentToken));
+					
+					} else if (NUMBERS.contains(currentToken)) {
+						int before_dot = 1;
+
+					}
+				}
+
+				j++;
+			}
+
+			i++;
+		}
+
+
+		return output;
+
+	}
 
 	// Doing this with a helper class because I am not familliar enough with Java"s collections. All I want is a Tuple :(
 	private class parserOutput{
@@ -100,20 +135,3 @@ public class Lex {
 // NumericLiteral -> "{0..9}+\.{0..9}*"
 // Identifier -> ({a..z}|{A..Z})({a..z}|{A..Z}|{1..9})*
 
-
-
-// The first character of a token is very important for determining what kind of token it is
-			// if (currentToken.length() == 1){
-			// 	// Syntax Tokens
-			// 	if (WHITESPACE.contains(currentToken)) {
-			// 		// Move to Next token
-			// 	} else if (SYNTAX_SYMBOLS.contains(currentToken)){
-			// 		if (currentToken == "="){
-			// 			if (stream.charAt(i+1) == "=") {output.tokens.add(new LexToken(LexToken.SYNTAX_TOKEN, currentLine, currentOffset, ))}
-			// 		}
-			// 		output.tokens.add(new LexToken(LexToken.SYNTAX_TOKEN, currentLine, currentOffset, currentToken));
-				
-			// 	} else if (NUMBERS.contains(currentToken)) {
-			// 		// TODO: number handling
-			// 	}
-			// }
